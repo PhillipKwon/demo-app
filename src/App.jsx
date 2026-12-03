@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // 자동 배포 시연: 이 문구를 바꿔 push하면 CI/CD가 새 이미지를 빌드해 배포하고 화면 문구가 바뀐다
-const RELEASE_NOTE = '첫 배포'
+const RELEASE_NOTE = '자동 배포: push → Jenkins 빌드 → Argo CD 반영'
 
 // 빌드할 때 vite.config.js의 define이 박아 넣는 값 (이미지마다 다르다)
 const APP_VERSION = __APP_VERSION__
