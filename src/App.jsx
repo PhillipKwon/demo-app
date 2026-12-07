@@ -72,7 +72,7 @@ export default function App() {
   return (
     <main className={`app track-${track}`}>
       <header>
-        <h1>할 일 목록</h1>
+        <h1>할 일 목록 v2</h1>
         <span className="badge">{track}</span>
       </header>
       <p className="note">배포 메모: {RELEASE_NOTE}</p>
