@@ -59,11 +59,6 @@ button:disabled { opacity: 0.45; cursor: default; }
 .filters { display: flex; gap: 4px; }
 .filters .on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
-/* 완료율 막대: 트랙 색(파랑·주황)과 섞이지 않게 초록으로 */
-.progress { position: relative; height: 28px; margin-bottom: 16px; border-radius: 999px; background: var(--line); overflow: hidden; }
-.progress .fill { height: 100%; background: linear-gradient(90deg, #2da44e, #7ee2a8); transition: width 0.4s; }
-.progress span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
-
 footer {
   margin-top: 20px;
   padding-top: 12px;
