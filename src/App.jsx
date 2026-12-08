@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // 자동 배포 시연: 이 문구를 바꿔 push하면 CI/CD가 새 이미지를 빌드해 배포하고 화면 문구가 바뀐다
-const RELEASE_NOTE = '시연: 결과보고 중 push'
+const RELEASE_NOTE = '완료율 막대 추가'
 
 // 빌드할 때 vite.config.js의 define이 박아 넣는 값 (이미지마다 다르다)
 const APP_VERSION = __APP_VERSION__
@@ -67,15 +67,26 @@ export default function App() {
 
   const visible = todos.filter((t) => (filter === 'all' ? true : filter === 'done' ? t.done : !t.done))
   const left = todos.filter((t) => !t.done).length
+  // 완료 개수와 비율 (완료율 막대에 표시)
+  const done = todos.length - left
+  const pct = todos.length ? Math.round((done / todos.length) * 100) : 0
   const track = server?.track ?? 'local'
 
   return (
     <main className={`app track-${track}`}>
       <header>
-        <h1>할 일 목록 v2</h1>
+        <h1>할 일 목록 v3</h1>
         <span className="badge">{track}</span>
       </header>
       <p className="note">배포 메모: {RELEASE_NOTE}</p>
+
+      {/* 완료율 막대: 트랙 색(파랑·주황)과 섞이지 않게 초록으로 */}
+      <div className="progress" aria-label={`완료율 ${pct}%`}>
+        <div className="fill" style={{ width: `${pct}%` }} />
+        <span>
+          {done}/{todos.length} 완료 · {pct}%
+        </span>
+      </div>
 
       <form className="add" onSubmit={addTodo}>
         <input
